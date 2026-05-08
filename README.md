@@ -1,6 +1,8 @@
 # 杨简闻 - 个人网站
 
 > AI应用开发工程师的个人作品集网站
+> 
+> **🌐 在线访问：** https://yangjianwen1111.github.io/personal-website1/
 
 ## 🚀 快速预览
 
@@ -13,7 +15,7 @@
 1. **创建新仓库**
    - 访问 [GitHub](https://github.com)
    - 点击右上角 `+` → `New repository`
-   - 仓库名称填写：`yang-jianwen-portfolio`
+   - 仓库名称填写：`personal-website1`
    - 选择 `Public`
    - 点击 `Create repository`
 
@@ -31,7 +33,7 @@
 
 4. **访问你的网站**
    - 等待 1-2 分钟构建
-   - 访问：`https://Yangjianwen1111.github.io/yang-jianwen-portfolio`
+   - 访问：`https://Yangjianwen1111.github.io/personal-website1/`
 
 ### 方法二：使用 Git 命令行
 
@@ -49,7 +51,7 @@ git add .
 git commit -m "Initial commit: 个人网站"
 
 # 5. 添加远程仓库（替换为你自己的仓库地址）
-git remote add origin https://github.com/Yangjianwen1111/yang-jianwen-portfolio.git
+git remote add origin https://github.com/Yangjianwen1111/personal-website1.git
 
 # 6. 推送
 git push -u origin main
