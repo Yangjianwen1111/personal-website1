@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>河海大学水利文档RAG系统 - 杨简闻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: { 900: '#0F0F1A', 800: '#1A1A2E', 700: '#16213E', 600: '#1F2937' } },
+                    fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: #0F0F1A; }
+        .gradient-text { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-btn { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); transition: all 0.3s ease; }
+        .gradient-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4); }
+        .card { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .card:hover { border-color: rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+<body class="text-white">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="text-xl font-bold gradient-text">YJW</a>
+                <a href="../index.html" class="px-6 py-2 rounded-full border border-white/30 hover:border-white/50 hover:bg-white/5 transition-all text-sm">
+                    ← 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 项目详情 -->
+    <section class="pt-32 pb-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- 项目图标 -->
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center mb-8">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </div>
+
+            <!-- 项目标题 -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">河海大学水利文档RAG系统</h1>
+            <p class="text-xl text-gray-400 mb-8">水利工程领域智能问答 | 校园数字化知识管理</p>
+
+            <!-- 核心数据 -->
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">95%</div>
+                    <div class="text-gray-400 text-sm">问答准确率</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2"><100ms</div>
+                    <div class="text-gray-400 text-sm">检索响应</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">10+</div>
+                    <div class="text-gray-400 text-sm">文档格式支持</div>
+                </div>
+            </div>
+
+            <!-- 项目简介 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-4">项目简介</h2>
+                <p class="text-gray-300 leading-relaxed">
+                    本项目针对河海大学水利工程领域的专业文档，构建了一套智能化的RAG（检索增强生成）问答系统。
+                    支持教学管理文件、水文监测数据、水利工程规范、技术标准等多类型文档的智能解析与语义检索。
+                    系统集成BGE-Rerank重排序技术，显著提升水利专业术语和概念的检索精度，
+                    为师生提供高效、准确的文档知识问答服务，助力河海大学校园数字化知识管理升级。
+                </p>
+            </div>
+
+            <!-- 核心技术栈 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">核心技术栈</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="card rounded-xl p-4">
+                        <div class="text-purple-400 font-semibold mb-1">LangChain框架</div>
+                        <div class="text-gray-500 text-sm">模块化Chain设计，灵活组件编排</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-blue-400 font-semibold mb-1">向量数据库</div>
+                        <div class="text-gray-500 text-sm">Milvus/ChromaDB高效语义检索</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-green-400 font-semibold mb-1">BGE-Rerank</div>
+                        <div class="text-gray-500 text-sm">交叉编码重排序，提升检索精度</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-cyan-400 font-semibold mb-1">多文档解析</div>
+                        <div class="text-gray-500 text-sm">PDF/Word/Excel/图片智能提取</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-yellow-400 font-semibold mb-1">混合检索</div>
+                        <div class="text-gray-500 text-sm">向量+关键词混合检索策略</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-pink-400 font-semibold mb-1">水利领域优化</div>
+                        <div class="text-gray-500 text-sm">专业术语识别与知识图谱</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术难点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">技术难点与解决方案</h2>
+                <div class="space-y-6">
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-purple-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-purple-400 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：水利专业文档结构复杂</h3>
+                                <p class="text-gray-400 text-sm">解决方案：针对水利文档特点定制解析策略，支持表格、公式、图纸等专业内容提取，结合专业分词器优化水利术语切分。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-blue-400 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：专业术语检索召回质量</h3>
+                                <p class="text-gray-400 text-sm">解决方案：采用Sparse+Dense双路检索引擎，结合BGE-Rerank重排序技术，引入HyDE假设性文档增强检索效果。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-green-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-green-400 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：校园私有化部署与数据安全</h3>
+                                <p class="text-gray-400 text-sm">解决方案：完全私有化部署架构，支持Docker容器化，数据不出校园，满足高校数据安全合规要求。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目亮点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">项目亮点</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">河海大学水利领域定制优化</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">多格式水利文档智能解析</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">BGE-Rerank重排序精度优化</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">私有化部署与Docker容器化</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">校园数据安全合规</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">提升知识管理效率80%+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 返回按钮 -->
+            <div class="text-center">
+                <a href="../index.html#projects" class="gradient-btn inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white">
+                    返回项目列表
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

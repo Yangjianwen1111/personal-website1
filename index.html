@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ==================== 【网站标题和描述】 ==================== -->
+    <title>杨简闻 - AI应用开发工程师</title>
+    <meta name="description" content="杨简闻的个人网站 - AI应用开发工程师，专注于用AI赋能千行百业">
+    
+    <!-- ==================== 字体引用 ==================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ==================== Tailwind CSS 框架 ==================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#EC4899',
+                        dark: {
+                            900: '#0F0F1A',
+                            800: '#1A1A2E',
+                            700: '#16213E',
+                            600: '#1F2937',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* ==================== 全局样式 ==================== */
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: #0F0F1A; }
+
+        /* ==================== 渐变文字效果 ==================== */
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==================== 渐变按钮样式 ==================== */
+        .gradient-btn {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            transition: all 0.3s ease;
+        }
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        /* ==================== 卡片悬浮效果 ==================== */
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+
+        /* ==================== 背景装饰圆形 ==================== */
+        .bg-decoration {
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* ==================== 导航链接下划线效果 ==================== */
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, #8B5CF6, #EC4899);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        /* ==================== 技能条样式 ==================== */
+        .skill-bar {
+            height: 8px; border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%; border-radius: 4px;
+            background: linear-gradient(90deg, #8B5CF6, #EC4899);
+            width: 0;
+            transition: width 1s ease-out;
+        }
+
+        /* ==================== 项目卡片样式 ==================== */
+        .project-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+        }
+
+        /* ==================== 时间线样式 ==================== */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px; top: 8px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+        }
+
+        /* ==================== 滚动渐入动画 ==================== */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ==================== 图表容器 ==================== */
+        .chart-container { position: relative; height: 300px; }
+
+        /* ==================== 社交图标悬浮效果 ==================== */
+        .social-icon { transition: all 0.3s ease; }
+        .social-icon:hover { transform: scale(1.1) translateY(-3px); }
+        
+        /* ==================== 模态框动画 ==================== */
+        #wechatQRModal {
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- ==================== 【导航栏】 ==================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-xl font-bold gradient-text">YJW</a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-gray-300 hover:text-white">关于</a>
+                    <a href="#skills" class="nav-link text-gray-300 hover:text-white">技能</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-white">项目</a>
+                    <a href="#experience" class="nav-link text-gray-300 hover:text-white">经历</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-white">联系</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-dark-800 border-t border-white/10">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#about" class="block text-gray-300 hover:text-white">关于</a>
+                <a href="#skills" class="block text-gray-300 hover:text-white">技能</a>
+                <a href="#projects" class="block text-gray-300 hover:text-white">项目</a>
+                <a href="#experience" class="block text-gray-300 hover:text-white">经历</a>
+                <a href="#contact" class="block text-gray-300 hover:text-white">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 【Hero区域】 ==================== -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="bg-decoration bg-purple-600 -top-48 -left-48"></div>
+        <div class="bg-decoration bg-pink-600 -bottom-48 -right-48"></div>
+        <div class="bg-decoration bg-blue-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <div class="fade-up visible">
+                <p class="text-lg text-gray-400 mb-4 tracking-wider">你好，欢迎来到我的世界</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    我是 <span class="gradient-text">杨简闻</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    AI应用开发工程师 · 探索大模型与AI Agent的无限可能
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="gradient-btn px-8 py-4 rounded-full font-semibold text-white">查看项目</a>
+                    <a href="#contact" class="px-8 py-4 rounded-full font-semibold border border-white/30 hover:border-white/50 hover:bg-white/5 transition-all">联系我</a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 【关于我】 ==================== -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <h2 class="text-4xl font-bold mb-8">关于 <span class="gradient-text">我</span></h2>
+                    <div class="space-y-4 text-gray-300 leading-relaxed">
+                        <p>你好！我是杨简闻，毕业于河海大学通信工程专业，现专注于大模型应用开发与AI Agent技术。</p>
+                        <p>我系统学习了人工智能大模型全栈技术体系，从Python基础、机器学习、深度学习，到NLP、大模型微调、
+                           RAG检索增强生成、Agent智能体开发，以及多模态技术（CLIP、Diffusion）等领域。</p>
+                        <p>从大模型微调优化到企业级RAG知识库搭建，从LangChain/LangGraph智能体开发到多模态应用，
+                           我始终保持着对大模型技术的热情和探索精神，致力于用AI赋能千行百业。</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6 mt-10">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text">2+</div>
+                            <div class="text-gray-400 text-sm">年AI开发经验</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text">5+</div>
+                            <div class="text-gray-400 text-sm">大模型项目</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text">15+</div>
+                            <div class="text-gray-400 text-sm">技术栈掌握</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-up">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 mx-auto rounded-3xl overflow-hidden bg-gradient-to-br from-purple-600/30 to-pink-600/30 p-1">
+                            <div class="w-full h-full rounded-3xl bg-dark-800 flex items-center justify-center overflow-hidden">
+                                <img src="assets/avatar.png" alt="杨简闻" class="w-full h-full object-cover object-[center_20%]">
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 opacity-50 blur-xl"></div>
+                        <div class="absolute -bottom-4 -left-4 w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 opacity-50 blur-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 【技能展示】 ==================== -->
+    <section id="skills" class="py-24 bg-dark-800/50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">我的 <span class="gradient-text">技能</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    在AI大模型应用开发领域，我专注于RAG检索增强、Agent智能体开发、大模型微调与多模态技术，
+                    精通LangChain/LangGraph框架，具备从模型训练到部署的全栈能力。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 技能进度条 -->
+                <div class="fade-up">
+                    <h3 class="text-xl font-semibold mb-6 text-purple-400">大模型技术栈</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">LangChain / LangGraph</span>
+                                <span class="text-purple-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">RAG检索增强生成</span>
+                                <span class="text-purple-400">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">大模型微调 (LoRA/QLoRA)</span>
+                                <span class="text-purple-400">82%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="82"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">NLP / Transformer</span>
+                                <span class="text-purple-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">多模态 (CLIP/Diffusion)</span>
+                                <span class="text-purple-400">78%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="78"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 能力雷达图 -->
+                <div class="fade-up">
+                    <h3 class="text-xl font-semibold mb-6 text-purple-400">能力雷达</h3>
+                    <div class="chart-container bg-dark-700/50 rounded-2xl p-6">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技术栈标签 -->
+            <div class="mt-16 fade-up">
+                <h3 class="text-xl font-semibold mb-6 text-center text-purple-400">技术栈</h3>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-4 py-2 rounded-full bg-purple-600/20 border border-purple-500/30 text-purple-300">LangChain</span>
+                    <span class="px-4 py-2 rounded-full bg-blue-600/20 border border-blue-500/30 text-blue-300">LangGraph</span>
+                    <span class="px-4 py-2 rounded-full bg-green-600/20 border border-green-500/30 text-green-300">RAG</span>
+                    <span class="px-4 py-2 rounded-full bg-pink-600/20 border border-pink-500/30 text-pink-300">Python</span>
+                    <span class="px-4 py-2 rounded-full bg-yellow-600/20 border border-yellow-500/30 text-yellow-300">PyTorch</span>
+                    <span class="px-4 py-2 rounded-full bg-cyan-600/20 border border-cyan-500/30 text-cyan-300">FastAPI</span>
+                    <span class="px-4 py-2 rounded-full bg-indigo-600/20 border border-indigo-500/30 text-indigo-300">BERT</span>
+                    <span class="px-4 py-2 rounded-full bg-teal-600/20 border border-teal-500/30 text-teal-300">Transformer</span>
+                    <span class="px-4 py-2 rounded-full bg-orange-600/20 border border-orange-500/30 text-orange-300">LoRA</span>
+                    <span class="px-4 py-2 rounded-full bg-red-600/20 border border-red-500/30 text-red-300">CLIP</span>
+                    <span class="px-4 py-2 rounded-full bg-cyan-600/20 border border-cyan-500/30 text-cyan-300">向量数据库</span>
+                    <span class="px-4 py-2 rounded-full bg-violet-600/20 border border-violet-500/30 text-violet-300">Docker</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 【项目展示】 ==================== -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">我的 <span class="gradient-text">项目</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    这里展示了我在大模型应用开发领域的项目实践，每一个都是技术与场景的深度融合。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 项目卡片1：河海大学水利文档RAG问答系统 -->
+                <div class="project-card rounded-2xl p-6 fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">河海大学水利文档RAG系统</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        针对河海大学水利工程领域的文档智能问答系统，支持教学管理、水文数据、技术规范等文档的
+                        语义检索与智能问答，助力校园数字化办公与知识管理效率提升。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded bg-purple-600/20 text-purple-300 text-xs">LangChain</span>
+                        <span class="px-2 py-1 rounded bg-blue-600/20 text-blue-300 text-xs">RAG</span>
+                        <span class="px-2 py-1 rounded bg-green-600/20 text-green-300 text-xs">水利文档</span>
+                    </div>
+                    <a href="projects/project-1-hydraulic-rag.html" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1">
+                        查看详情
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片2：河海大学教务对话助手 -->
+                <div class="project-card rounded-2xl p-6 fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-green-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">河海大学教务对话助手</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        基于LangGraph的多Agent协作教务助手，支持课程咨询、成绩查询、选课指导等智能对话服务。
+                        集成河海大学教务系统API，实现教学管理的智能化与人性化交互体验。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded bg-teal-600/20 text-teal-300 text-xs">LangGraph</span>
+                        <span class="px-2 py-1 rounded bg-green-600/20 text-green-300 text-xs">Agent</span>
+                        <span class="px-2 py-1 rounded bg-yellow-600/20 text-yellow-300 text-xs">教务系统</span>
+                    </div>
+                    <a href="projects/project-2-edu-assistant.html" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1">
+                        查看详情
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片3：企业级文本智能分析系统 -->
+                <div class="project-card rounded-2xl p-6 fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">企业级文本智能分析系统</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        服务河海大学苏州研究院的智能化文本分析平台，应用于水利工程文档审核、政策法规解读、
+                        学术论文分析等场景。采用Sparse+Dense双路检索与BERT深度语义理解，实现水利文档的
+                        智能分类、关键词提取、敏感词检测与多维统计分析，大幅提升高校行政办公效率。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded bg-orange-600/20 text-orange-300 text-xs">BERT</span>
+                        <span class="px-2 py-1 rounded bg-red-600/20 text-red-300 text-xs">水利文档</span>
+                        <span class="px-2 py-1 rounded bg-pink-600/20 text-pink-300 text-xs">FastAPI</span>
+                    </div>
+                    <a href="projects/project-3-hydrology-data.html" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1">
+                        查看详情
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片4：多模态智能检索系统 -->
+                <div class="project-card rounded-2xl p-6 fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-600 to-purple-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">多模态智能检索系统</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        面向河海大学水利工程图库的多模态检索平台，支持水利工程图纸、设计方案、施工照片的
+                        智能分类与以图搜图功能。通过CLIP跨模态编码实现文本描述与工程图纸的精准匹配，
+                        服务水文监测、环境评价、工程验收等多场景，大幅提升水利档案管理效率。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded bg-pink-600/20 text-pink-300 text-xs">CLIP</span>
+                        <span class="px-2 py-1 rounded bg-purple-600/20 text-purple-300 text-xs">工程图库</span>
+                        <span class="px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 text-xs">向量检索</span>
+                    </div>
+                    <a href="projects/project-4-hydrology-analysis.html" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1">
+                        查看详情
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片5：智能政务问答助手 -->
+                <div class="project-card rounded-2xl p-6 fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">智能政务问答助手</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        面向河海大学及地方水务部门的智能问答平台，整合水文数据查询、水利政策解读、
+                        工程申报指南等业务能力。基于LangGraph多Agent架构，支持自然语言查询水文站数据、
+                        自动生成水质分析报告、智能解读水利法规条例，实现政务服务的智能化升级。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 text-xs">LangGraph</span>
+                        <span class="px-2 py-1 rounded bg-blue-600/20 text-blue-300 text-xs">水务问答</span>
+                        <span class="px-2 py-1 rounded bg-cyan-600/20 text-cyan-300 text-xs">知识图谱</span>
+                    </div>
+                    <a href="projects/project-5-drawing-recognition.html" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1">
+                        查看详情
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片6 - 预留 -->
+                <div class="project-card rounded-2xl p-6 border-dashed fade-up flex flex-col items-center justify-center text-center">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-500">更多项目</h3>
+                    <p class="text-gray-600 text-sm mb-4">持续更新中...</p>
+                    <a href="#contact" class="text-purple-400 hover:text-purple-300 text-sm">期待与你交流</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 【经历】 ==================== -->
+    <section id="experience" class="py-24 bg-dark-800/50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl font-bold mb-4">我的 <span class="gradient-text">经历</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">从校园到职场，我在计算机视觉与AI应用领域的成长之路。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 教育背景 -->
+                <div class="fade-up">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                            </svg>
+                        </span>
+                        教育背景
+                    </h3>
+                    
+                    <div class="relative border-l-2 border-purple-600/30 pl-8 space-y-8">
+                        <div class="timeline-item relative">
+                            <div class="text-purple-400 text-sm mb-1">2020 - 2024</div>
+                            <h4 class="text-lg font-semibold mb-2">通信工程 · 本科</h4>
+                            <p class="text-gray-400 text-sm">河海大学</p>
+                            <p class="text-gray-500 text-sm mt-2">
+                                系统学习了AI大模型全栈技术体系，包括Python、机器学习、深度学习、NLP、
+                                大模型微调（LoRA/QLoRA/RLHF）、RAG检索增强、Agent智能体开发（LangChain/LangGraph），
+                                以及多模态技术（CLIP/Diffusion）等。本科毕业设计涉及深度学习与计算机视觉。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 工作经历 -->
+                <div class="fade-up">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </span>
+                        工作经历
+                    </h3>
+                    
+                    <div class="relative border-l-2 border-blue-600/30 pl-8 space-y-8">
+                        <div class="timeline-item relative">
+                            <div class="text-blue-400 text-sm mb-1">2024 - 现在</div>
+                            <h4 class="text-lg font-semibold mb-2">AI应用开发工程师</h4>
+                            <p class="text-gray-400 text-sm">河海大学苏州研究院</p>
+                            <p class="text-gray-500 text-sm mt-2">
+                                负责河海大学水利领域AI应用产品的设计与开发，主导基于RAG知识库和Agent智能体的高校
+                                智能化应用项目架构设计与落地实施，打造河海大学水利文档智能问答系统等标杆产品。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 【联系方式】 ==================== -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="fade-up">
+                <h2 class="text-4xl font-bold mb-4">让我们 <span class="gradient-text">联系</span></h2>
+                <p class="text-gray-400 mb-12 max-w-2xl mx-auto">
+                    如果你对大模型应用开发或AI Agent感兴趣，欢迎与我联系！
+                </p>
+                
+                <div class="flex justify-center gap-6 mb-12">
+                    <a href="https://github.com/Yangjianwen1111" target="_blank" 
+                       class="social-icon w-14 h-14 rounded-xl bg-dark-700 border border-white/10 flex items-center justify-center hover:border-purple-500/50">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                    
+                    <!-- 微信联系 -->
+                    <button onclick="showWechatQR()" id="wechatBtn"
+                       class="social-icon w-14 h-14 rounded-xl bg-dark-700 border border-white/10 flex items-center justify-center hover:border-purple-500/50 cursor-pointer">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045c.134 0 .24-.111.24-.247 0-.06-.024-.12-.04-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.87c-.036-.005-.066-.012-.106-.012zm-1.834 2.994c.536 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.433-.983.97-.983zm4.857 0c.536 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.433-.983.969-.983z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- 微信二维码弹窗 -->
+                <div id="wechatQRModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center" onclick="hideWechatQR()">
+                    <div class="bg-dark-700 rounded-2xl p-4 max-w-sm mx-4" onclick="event.stopPropagation()">
+                        <img src="assets/wechat-qr.jpg" alt="微信二维码" class="w-64 h-64 object-contain rounded-xl">
+                        <p class="text-center text-gray-400 mt-3">扫码添加我的微信</p>
+                        <button onclick="hideWechatQR()" class="w-full mt-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 transition-colors">
+                            关闭
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center gap-4">
+                    <a href="https://github.com/Yangjianwen1111" target="_blank" 
+                       class="gradient-btn inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                        </svg>
+                        GitHub
+                    </a>
+                    <button onclick="showWechatQR()" 
+                       class="px-6 py-3 rounded-full font-semibold border border-white/30 hover:border-purple-500/50 hover:bg-white/5 transition-all inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348z"></path>
+                        </svg>
+                        加我微信
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 【页脚】 ==================== -->
+    <footer class="py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2026 杨简闻. 用 AI 赋能千行百业.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== 【JavaScript】 ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        /* 移动端菜单切换 */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        
+        /* 滚动渐入动画 */
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.querySelector('.skill-progress')) {
+                        entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+                            const width = bar.dataset.width;
+                            setTimeout(() => { bar.style.width = width + '%'; }, 300);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        
+        /* 导航高亮 */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) { current = section.getAttribute('id'); }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) { link.classList.add('active'); }
+            });
+        });
+        
+        /* 雷达图配置 */
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        const radarChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['RAG开发', 'LangChain', '模型微调', 'NLP处理', '多模态', '全栈能力'],
+                datasets: [{
+                    label: '能力分布',
+                    data: [90, 88, 82, 85, 78, 80],
+                    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                    borderColor: 'rgba(139, 92, 246, 1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(139, 92, 246, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(139, 92, 246, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { stepSize: 20, color: 'rgba(255, 255, 255, 0.5)', backdropColor: 'transparent' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: 'rgba(255, 255, 255, 0.8)', font: { size: 12 } }
+                    }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+        
+        /* 微信二维码弹窗 */
+        function showWechatQR() {
+            const modal = document.getElementById('wechatQRModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function hideWechatQR() {
+            const modal = document.getElementById('wechatQRModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        /* 平滑滚动 */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

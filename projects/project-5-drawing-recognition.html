@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能政务问答助手 - 杨简闻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: { 900: '#0F0F1A', 800: '#1A1A2E', 700: '#16213E', 600: '#1F2937' } },
+                    fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: #0F0F1A; }
+        .gradient-text { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-btn { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); transition: all 0.3s ease; }
+        .gradient-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4); }
+        .card { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .card:hover { border-color: rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+<body class="text-white">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="text-xl font-bold gradient-text">YJW</a>
+                <a href="../index.html" class="px-6 py-2 rounded-full border border-white/30 hover:border-white/50 hover:bg-white/5 transition-all text-sm">
+                    ← 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 项目详情 -->
+    <section class="pt-32 pb-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- 项目图标 -->
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center mb-8">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+            </div>
+
+            <!-- 项目标题 -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">智能政务问答助手</h1>
+            <p class="text-xl text-gray-400 mb-8">基于LangGraph多Agent协作 | 自然语言转SQL与知识图谱问答</p>
+
+            <!-- 核心数据 -->
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">94%</div>
+                    <div class="text-gray-400 text-sm">分类准确率</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">5类</div>
+                    <div class="text-gray-400 text-sm">分析任务</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">50ms</div>
+                    <div class="text-gray-400 text-sm">单次分析</div>
+                </div>
+            </div>
+
+            <!-- 项目简介 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-4">项目简介</h2>
+                <p class="text-gray-300 leading-relaxed">
+                    本项目面向河海大学及地方水务部门的智能化需求，构建政务问答助手平台，整合水文数据查询、
+                    水利政策解读、工程申报指南等业务能力。基于LangGraph多Agent架构，支持自然语言查询水文站数据、
+                    自动生成水质分析报告、智能解读水利法规条例，采用FastAPI异步部署，
+                    实现政务服务的智能化升级，已服务多个水务部门的日常办公需求。
+                </p>
+            </div>
+
+            <!-- 核心技术栈 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">核心技术栈</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="card rounded-xl p-4">
+                        <div class="text-indigo-400 font-semibold mb-1">LangGraph</div>
+                        <div class="text-gray-500 text-sm">多Agent状态图协作</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-blue-400 font-semibold mb-1">水文数据查询</div>
+                        <div class="text-gray-500 text-sm">Text-to-SQL智能查询</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-cyan-400 font-semibold mb-1">政策解读</div>
+                        <div class="text-gray-500 text-sm">水利法规智能分析</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-teal-400 font-semibold mb-1">知识图谱</div>
+                        <div class="text-gray-500 text-sm">水文水利领域图谱</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-green-400 font-semibold mb-1">Deep-Thinking</div>
+                        <div class="text-gray-500 text-sm">思维链增强推理</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-yellow-400 font-semibold mb-1">FastAPI异步</div>
+                        <div class="text-gray-500 text-sm">高并发API服务</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术难点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">技术难点与解决方案</h2>
+                <div class="space-y-6">
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-indigo-400 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：水文数据的专业术语理解</h3>
+                                <p class="text-gray-400 text-sm">解决方案：引入Deep-Thinking思维链增强，结合水文领域词典进行术语增强预处理，提升对专业指标的语义理解。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-blue-400 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：水务业务场景的多轮对话</h3>
+                                <p class="text-gray-400 text-sm">解决方案：基于LangGraph构建多Agent状态图协作框架，支持多轮上下文记忆与意图切换，实现流畅的水务业务咨询对话体验。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-cyan-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-cyan-400 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：水利法规与政策解读准确性</h3>
+                                <p class="text-gray-400 text-sm">解决方案：构建水利领域知识图谱，结合RAG检索增强技术，确保政策解读的准确性与时效性。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目亮点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">项目亮点</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">LangGraph多Agent协作</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">水文数据智能查询</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">水利政策智能解读</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">水质报告自动生成</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">多轮对话上下文记忆</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">水务部门实际落地</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 返回按钮 -->
+            <div class="text-center">
+                <a href="../index.html#projects" class="gradient-btn inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white">
+                    返回项目列表
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

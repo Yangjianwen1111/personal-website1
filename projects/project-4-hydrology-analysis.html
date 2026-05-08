@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多模态智能检索系统 - 杨简闻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: { 900: '#0F0F1A', 800: '#1A1A2E', 700: '#16213E', 600: '#1F2937' } },
+                    fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: #0F0F1A; }
+        .gradient-text { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-btn { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); transition: all 0.3s ease; }
+        .gradient-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4); }
+        .card { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .card:hover { border-color: rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+<body class="text-white">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="text-xl font-bold gradient-text">YJW</a>
+                <a href="../index.html" class="px-6 py-2 rounded-full border border-white/30 hover:border-white/50 hover:bg-white/5 transition-all text-sm">
+                    ← 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 项目详情 -->
+    <section class="pt-32 pb-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- 项目图标 -->
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-600 to-purple-600 flex items-center justify-center mb-8">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+            </div>
+
+            <!-- 项目标题 -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">多模态智能检索系统</h1>
+            <p class="text-xl text-gray-400 mb-8">基于CLIP + ViT跨模态架构 | 图文互搜与向量检索</p>
+
+            <!-- 核心数据 -->
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">Top-1: 92%</div>
+                    <div class="text-gray-400 text-sm">检索准确率</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">10ms</div>
+                    <div class="text-gray-400 text-sm">单次检索</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">100万+</div>
+                    <div class="text-gray-400 text-sm">向量索引规模</div>
+                </div>
+            </div>
+
+            <!-- 项目简介 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-4">项目简介</h2>
+                <p class="text-gray-300 leading-relaxed">
+                    本项目面向河海大学水利工程图库建设需求，构建多模态智能检索平台，支持水利工程图纸、
+                    设计方案、施工照片的智能分类与以图搜图功能。基于CLIP与Vision Transformer架构，
+                    实现文本描述与工程图纸的精准匹配，结合BGE-Rerank重排序技术大幅提升检索精度。
+                    服务水文监测、环境评价、工程验收等多场景，大幅提升水利档案管理效率。
+                </p>
+            </div>
+
+            <!-- 核心技术栈 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">核心技术栈</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="card rounded-xl p-4">
+                        <div class="text-pink-400 font-semibold mb-1">CLIP模型</div>
+                        <div class="text-gray-500 text-sm">跨模态图文对齐编码</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-purple-400 font-semibold mb-1">ViT视觉编码</div>
+                        <div class="text-gray-500 text-sm">Vision Transformer架构</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-indigo-400 font-semibold mb-1">向量数据库</div>
+                        <div class="text-gray-500 text-sm">Milvus/FAISS高效索引</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-blue-400 font-semibold mb-1">双路检索</div>
+                        <div class="text-gray-500 text-sm">Sparse+Dense混合检索</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-teal-400 font-semibold mb-1">模型量化</div>
+                        <div class="text-gray-500 text-sm">INT8/FP16推理加速</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-green-400 font-semibold mb-1">GPU加速</div>
+                        <div class="text-gray-500 text-sm">CUDA/TensorRT优化</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术难点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">技术难点与解决方案</h2>
+                <div class="space-y-6">
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-pink-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-pink-400 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：图文特征匹配与语义对齐</h3>
+                                <p class="text-gray-400 text-sm">解决方案：基于CLIP模型进行训练，采用部分参数冻结策略，重点解决文本底层与视觉特征的匹配度，微调后Top-1准确率达92%。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-purple-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-purple-400 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：大规模向量检索效率</h3>
+                                <p class="text-gray-400 text-sm">解决方案：利用FAISS/Milvus构建向量索引，支持HNSW/IVF等索引算法，结合模型量化压缩，实现毫秒级检索响应。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-indigo-400 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：业务场景适配与部署成本</h3>
+                                <p class="text-gray-400 text-sm">解决方案：通过LoRA微调将预训练模型的通用能力与特定业务场景对齐，模型量化后可在消费级GPU上高效运行。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目亮点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">项目亮点</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-pink-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">CLIP跨模态图文对齐</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-pink-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">文本搜图与以图搜图</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-pink-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">ViT视觉编码架构</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-pink-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">百万级向量索引</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-pink-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">模型量化GPU加速</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-pink-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">LoRA微调场景适配</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 返回按钮 -->
+            <div class="text-center">
+                <a href="../index.html#projects" class="gradient-btn inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white">
+                    返回项目列表
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>河海大学教务对话助手 - 杨简闻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: { 900: '#0F0F1A', 800: '#1A1A2E', 700: '#16213E', 600: '#1F2937' } },
+                    fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: #0F0F1A; }
+        .gradient-text { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-btn { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); transition: all 0.3s ease; }
+        .gradient-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4); }
+        .card { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .card:hover { border-color: rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+<body class="text-white">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="text-xl font-bold gradient-text">YJW</a>
+                <a href="../index.html" class="px-6 py-2 rounded-full border border-white/30 hover:border-white/50 hover:bg-white/5 transition-all text-sm">
+                    ← 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 项目详情 -->
+    <section class="pt-32 pb-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- 项目图标 -->
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-600 to-green-600 flex items-center justify-center mb-8">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+            </div>
+
+            <!-- 项目标题 -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">河海大学教务对话助手</h1>
+            <p class="text-xl text-gray-400 mb-8">多Agent智能教务服务 | 教学管理智能交互</p>
+
+            <!-- 核心数据 -->
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">5+</div>
+                    <div class="text-gray-400 text-sm">智能体协作</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">20+</div>
+                    <div class="text-gray-400 text-sm">教务功能</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">10轮</div>
+                    <div class="text-gray-400 text-sm">多轮对话</div>
+                </div>
+            </div>
+
+            <!-- 项目简介 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-4">项目简介</h2>
+                <p class="text-gray-300 leading-relaxed">
+                    本项目为河海大学打造的多Agent协作教务对话助手，基于LangGraph框架实现智能化教务服务。
+                    支持课程咨询、成绩查询、选课指导、培养方案解读等全方位教学管理服务。
+                    系统集成河海大学教务系统API，实现课程表自动查询、考试成绩解读、选课冲突检测等实用功能，
+                    为师生提供7x24小时的智能化、个性化教务交互体验，大幅提升教务工作效率与师生满意度。
+                </p>
+            </div>
+
+            <!-- 核心技术栈 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">核心技术栈</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="card rounded-xl p-4">
+                        <div class="text-teal-400 font-semibold mb-1">LangGraph</div>
+                        <div class="text-gray-500 text-sm">图状态机架构，复杂工作流编排</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-green-400 font-semibold mb-1">多Agent协作</div>
+                        <div class="text-gray-500 text-sm">任务拆解，工具调用与规划</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-yellow-400 font-semibold mb-1">教务API集成</div>
+                        <div class="text-gray-500 text-sm">教务系统对接，数据同步</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-cyan-400 font-semibold mb-1">Memory模块</div>
+                        <div class="text-gray-500 text-sm">会话记忆，个性化上下文</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-pink-400 font-semibold mb-1">流式输出</div>
+                        <div class="text-gray-500 text-sm">流式响应，即时用户体验</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-purple-400 font-semibold mb-1">FastAPI异步</div>
+                        <div class="text-gray-500 text-sm">高性能API，支持高并发</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术难点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">技术难点与解决方案</h2>
+                <div class="space-y-6">
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-teal-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-teal-400 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：复杂教务任务自动拆解与执行</h3>
+                                <p class="text-gray-400 text-sm">解决方案：基于LangGraph图状态机设计，实现任务的自动拆解、子任务调度与结果聚合，支持条件分支与循环控制。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-green-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-green-400 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：教务系统API对接与数据安全</h3>
+                                <p class="text-gray-400 text-sm">解决方案：通过统一API网关对接教务系统，采用权限验证与数据脱敏技术，确保学生隐私数据安全合规。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-yellow-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-yellow-400 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：多轮对话上下文理解与记忆</h3>
+                                <p class="text-gray-400 text-sm">解决方案：引入Memory模块实现会话记忆持久化，支持跨session上下文理解，提供个性化对话体验。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目亮点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">项目亮点</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">河海大学教务场景深度定制</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">LangGraph多Agent协作架构</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">教务API无缝集成</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">持久化会话记忆</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">流式输出即时响应</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">提升教务效率70%+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 返回按钮 -->
+            <div class="text-center">
+                <a href="../index.html#projects" class="gradient-btn inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white">
+                    返回项目列表
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业级文本智能分析系统 - 杨简闻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: { 900: '#0F0F1A', 800: '#1A1A2E', 700: '#16213E', 600: '#1F2937' } },
+                    fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background: #0F0F1A; }
+        .gradient-text { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-btn { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); transition: all 0.3s ease; }
+        .gradient-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4); }
+        .card { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .card:hover { border-color: rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+<body class="text-white">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="text-xl font-bold gradient-text">YJW</a>
+                <a href="../index.html" class="px-6 py-2 rounded-full border border-white/30 hover:border-white/50 hover:bg-white/5 transition-all text-sm">
+                    ← 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 项目详情 -->
+    <section class="pt-32 pb-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- 项目图标 -->
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center mb-8">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+
+            <!-- 项目标题 -->
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">企业级文本智能分析系统</h1>
+            <p class="text-xl text-gray-400 mb-8">基于Transformer + Rule+ML双引擎 | 多任务文本分类与深度语义分析</p>
+
+            <!-- 核心数据 -->
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">95%</div>
+                    <div class="text-gray-400 text-sm">分类准确率</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">毫秒级</div>
+                    <div class="text-gray-400 text-sm">实时响应</div>
+                </div>
+                <div class="card rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">10+</div>
+                    <div class="text-gray-400 text-sm">分析维度</div>
+                </div>
+            </div>
+
+            <!-- 项目简介 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-4">项目简介</h2>
+                <p class="text-gray-300 leading-relaxed">
+                    本项目是面向河海大学苏州研究院的智能化文本分析平台，应用于水利工程文档审核、政策法规解读、
+                    学术论文分析等业务场景。基于Transformer架构深度语义理解能力，集成分类、实体识别、
+                    关键词提取、敏感词检测等多任务能力。采用Sparse+Dense双路检索与Rule+ML双引擎架构，
+                    结合BERT深度语义理解，实现水利文档的智能分类与多维统计分析，大幅提升高校行政办公效率。
+                </p>
+            </div>
+
+            <!-- 核心技术栈 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">核心技术栈</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="card rounded-xl p-4">
+                        <div class="text-orange-400 font-semibold mb-1">BERT预训练模型</div>
+                        <div class="text-gray-500 text-sm">深度语义理解与表示</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-red-400 font-semibold mb-1">多任务学习</div>
+                        <div class="text-gray-500 text-sm">分类/实体/情感联合</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-pink-400 font-semibold mb-1">Rule+ML双引擎</div>
+                        <div class="text-gray-500 text-sm">规则+机器学习协同</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-yellow-400 font-semibold mb-1">Sparse+Dense检索</div>
+                        <div class="text-gray-500 text-sm">混合检索增强</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-purple-400 font-semibold mb-1">FastAPI异步</div>
+                        <div class="text-gray-500 text-sm">高并发稳定部署</div>
+                    </div>
+                    <div class="card rounded-xl p-4">
+                        <div class="text-cyan-400 font-semibold mb-1">意图识别</div>
+                        <div class="text-gray-500 text-sm">智能对话理解</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术难点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">技术难点与解决方案</h2>
+                <div class="space-y-6">
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-orange-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-orange-400 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：复杂场景下的语义理解</h3>
+                                <p class="text-gray-400 text-sm">解决方案：结合BERT深度语义表示与规则引擎，利用Sparse+Dense双路检索增强语义理解能力。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-red-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-red-400 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：多任务联合学习与效果平衡</h3>
+                                <p class="text-gray-400 text-sm">解决方案：采用DET（Dual Intent and Entity）实现意图与实体联合识别，一个模型同时完成分类与实体抽取。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-pink-600/30 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-pink-400 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">难点：高并发场景下的性能保障</h3>
+                                <p class="text-gray-400 text-sm">解决方案：基于FastAPI异步架构，结合动态批处理与模型量化，优化推理效率，支撑高并发调用。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目亮点 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">项目亮点</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">水利工程文档智能分析</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">政策法规智能解读</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">多任务联合学习</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">FastAPI异步高并发</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">高校行政场景落地</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span class="text-gray-300">河海大学实际应用</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 返回按钮 -->
+            <div class="text-center">
+                <a href="../index.html#projects" class="gradient-btn inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white">
+                    返回项目列表
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
